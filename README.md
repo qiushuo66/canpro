@@ -4,6 +4,8 @@
 
 Automotive Gateway and Virtual ECU Validation Platform
 
+[![Repository checks](https://github.com/qiushuo66/canpro/actions/workflows/quality.yml/badge.svg)](https://github.com/qiushuo66/canpro/actions/workflows/quality.yml)
+
 CANPro 围绕 STM32 双通道 CAN/CAN FD 网关，规划实现报文级虚拟 ECU、场景驱动测试和可追溯结果管理。项目将网关固件开发与上位机自动化验证结合，用于验证路由、过滤、ID 映射、通信超时和恢复行为。
 
 开发采用兼容经典 CAN 与 CAN FD 的硬件，先完成经典 CAN 功能闭环，再扩展 ISO CAN FD 长报文与速率切换验证。
@@ -75,6 +77,8 @@ python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 检查器验证示例配置的 ID 范围、通道参数、载荷长度、路由唯一性和转发循环，并检查仓库内 Markdown 文件链接。它不启动虚拟总线、不加载厂商 SDK，也不发送 CAN 报文。
+
+GitHub Actions 在 Linux 与 Windows 环境运行上述检查，覆盖 Python 3.11 和 3.13；工作流状态可通过页首徽章查看。
 
 实际设备环境、SDK 位数与固件工具链见[环境说明](docs/environment.md)。
 
