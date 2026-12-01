@@ -35,7 +35,7 @@ CANPro 围绕 STM32 双通道 CAN/CAN FD 网关，规划实现报文级虚拟 EC
 ## 系统架构
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph PC[Windows 上位机]
         ECU[虚拟 ECU 与场景]
         RUN[用例执行与独立断言]
