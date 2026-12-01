@@ -1,0 +1,30 @@
+name: 问题报告
+description: 记录可复现的配置、软件或台架问题。
+title: "[Bug] "
+body:
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: 预期与实际行为
+      description: 说明对应需求或用例，以及实际观察到的差异。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 提供最小配置、执行命令或台架操作步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 版本与环境
+      description: 填写提交版本、操作系统；实物问题补充板型、固件、SDK 和总线参数。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志与证据
+      description: 附可公开的日志和报文片段，标明时间戳来源。

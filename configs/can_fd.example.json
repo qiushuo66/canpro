@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "can_fd_extension",
+  "protocol": "can_fd",
+  "frame_format": "standard",
+  "channels": [
+    {"name": "can_a", "nominal_bitrate": 500000, "data_bitrate": 2000000, "bitrate_switch": true},
+    {"name": "can_b", "nominal_bitrate": 500000, "data_bitrate": 2000000, "bitrate_switch": true}
+  ],
+  "routes": [
+    {
+      "name": "vehicle_status_a_to_b",
+      "source": "can_a",
+      "target": "can_b",
+      "match_id": "0x100",
+      "rewrite_id": "0x200",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    },
+    {
+      "name": "bench_request_b_to_a",
+      "source": "can_b",
+      "target": "can_a",
+      "match_id": "0x110",
+      "rewrite_id": "0x210",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    },
+    {
+      "name": "bench_response_a_to_b",
+      "source": "can_a",
+      "target": "can_b",
+      "match_id": "0x120",
+      "rewrite_id": "0x220",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    },
+    {
+      "name": "fd_payload_a_to_b",
+      "source": "can_a",
+      "target": "can_b",
+      "match_id": "0x300",
+      "rewrite_id": "0x400",
+      "payload_length": 64,
+      "payload_policy": "preserve"
+    }
+  ]
+}

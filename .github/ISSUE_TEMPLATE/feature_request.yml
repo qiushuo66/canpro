@@ -1,0 +1,24 @@
+name: 功能需求
+description: 以明确场景和验收条件提出功能。
+title: "[Feature] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景与问题
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 期望行为与接口
+      description: 说明输入、输出、前置条件和涉及的软硬件。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 描述如何观察和判定功能完成。
+    validations:
+      required: true

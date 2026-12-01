@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "classic_can_baseline",
+  "protocol": "classic_can",
+  "frame_format": "standard",
+  "channels": [
+    {"name": "can_a", "nominal_bitrate": 500000},
+    {"name": "can_b", "nominal_bitrate": 500000}
+  ],
+  "routes": [
+    {
+      "name": "vehicle_status_a_to_b",
+      "source": "can_a",
+      "target": "can_b",
+      "match_id": "0x100",
+      "rewrite_id": "0x200",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    },
+    {
+      "name": "bench_request_b_to_a",
+      "source": "can_b",
+      "target": "can_a",
+      "match_id": "0x110",
+      "rewrite_id": "0x210",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    },
+    {
+      "name": "bench_response_a_to_b",
+      "source": "can_a",
+      "target": "can_b",
+      "match_id": "0x120",
+      "rewrite_id": "0x220",
+      "payload_length": 8,
+      "payload_policy": "preserve"
+    }
+  ]
+}
