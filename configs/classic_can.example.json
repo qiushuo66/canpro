@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "classic_can_baseline",
+  "name": "classic_can_validator_sample",
   "protocol": "classic_can",
   "frame_format": "standard",
   "channels": [
@@ -9,7 +9,7 @@
   ],
   "routes": [
     {
-      "name": "vehicle_status_a_to_b",
+      "name": "sample_forward",
       "source": "can_a",
       "target": "can_b",
       "match_id": "0x100",
@@ -18,7 +18,7 @@
       "payload_policy": "preserve"
     },
     {
-      "name": "bench_request_b_to_a",
+      "name": "sample_reverse",
       "source": "can_b",
       "target": "can_a",
       "match_id": "0x110",
@@ -27,7 +27,7 @@
       "payload_policy": "preserve"
     },
     {
-      "name": "bench_response_a_to_b",
+      "name": "sample_second_forward",
       "source": "can_a",
       "target": "can_b",
       "match_id": "0x120",
