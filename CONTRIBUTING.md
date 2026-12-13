@@ -8,6 +8,8 @@
 
 ## 本地检查
 
+使用 Python 3.11+ 和 GCC。第一条命令只做静态检查，第二条命令会编译温控函数并执行边界测试。详见[测试说明](tests/README.md)。
+
 ```bash
 python tools/check_repository.py
 python -m unittest discover -s tests -p "test_*.py" -v

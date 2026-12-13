@@ -1,0 +1,5 @@
+{
+  "case_id": "TC-A01",
+  "temperatures_c": [37, 39, 40, 39, 38],
+  "expected_requests": ["OFF", "OFF", "ON", "ON", "OFF"]
+}

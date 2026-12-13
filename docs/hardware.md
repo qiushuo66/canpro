@@ -1,4 +1,4 @@
-# AC 温控风扇硬件台架
+# 温控风扇硬件台架
 
 STM32 从温度探头读取实际温度，控制风扇启停，并通过 CAN 接口支持后续诊断、刷写和验收。基础器材已购，新增器件列为待购或按需复用，实物联调待做。
 
@@ -15,7 +15,7 @@ STM32 从温度探头读取实际温度，控制风扇启停，并通过 CAN 接
 
 实际接线前登记开发板丝印及收发器模块型号。按照模块资料接 TX、RX、电源及 CANH/CANL，确认收发器逻辑侧适配 STM32 的 3.3 V 电平。微雪接口位于总线一端时，该通道只需启用一个 120 Ω 终端。[微雪接口使用说明](https://www.waveshare.com/wiki/USB-CAN-FD)
 
-## AC 新增采购清单
+## 风扇与传感器补件
 
 | 型号或规格 | 数量 | 用途 | 采购状态 |
 | --- | --- | --- | --- |
@@ -26,9 +26,9 @@ STM32 从温度探头读取实际温度，控制风扇启停，并通过 CAN 接
 | 1 kΩ、1/4 W 直插电阻 | 1 只 | 将风扇测速信号上拉到板上的 3.3 V | 按需，已有同规格电阻可复用 |
 | 绿联 CD104 双 USB-A、5 V 电源 | 1 个 | 独立演示时一路给开发板、一路给风扇供电 | 按需，已有合适的双口 5 V 电源则采购 0 个 |
 
-自动模式的首轮测试值为 40 °C 启动、38 °C 停止。所选风扇支持通过控制信号停转，测速线可以反馈叶片是否在转。是否将转动反馈列为首轮自动验收项，以及启动后等待多久再判断，仍待确定。[风扇规格](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications) · [温度探头套件与装箱清单](https://www.dfrobot.com/product-1354.html) · [双口电源规格](https://www.lulian.cn/product/4.html)
+自动模式的首轮测试值为 40 °C 启动、38 °C 停止。所选风扇支持通过控制信号停转，测速线可以反馈叶片是否在转。先跑通温控，再标定启动和滑行时间，接入测速和异常自动判定。[风扇规格](https://www.noctua.at/en/products/nf-a8-5v-pwm/specifications) · [温度探头套件与装箱清单](https://wiki.dfrobot.com/kit0021) · [双口电源规格](https://www.lulian.cn/product/4.html)
 
-### AC 供电与信号接法
+### 供电与信号接法
 
 | 从哪里接出 | 接到哪里 | 作用 |
 | --- | --- | --- |
@@ -40,3 +40,9 @@ STM32 从温度探头读取实际温度，控制风扇启停，并通过 CAN 接
 | 风扇针 3（测速输出） | STM32 输入，该信号经 1 kΩ 接板上 3.3 V | 每转两脉冲，供主控计算实际转速 |
 
 风扇连接器按针号和防呆方向核对。GPIO 只收发信号，风扇电机用独立的 5 V 支路。若实物为 NUCLEO-G474RE（MB1367C），独立供电可将 5 V USB 电源接 CN1，并在断电时把 JP5 设到充电器档 7–8。恢复电脑 USB 下载时选默认 ST-LINK 档 1–2。其他板型按其手册确认供电入口及引脚。[风扇控制与测速指南](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring) · [NUCLEO-G474RE 供电原理图，第 6 页](https://www.st.com/resource/en/schematic_pack/mb1367-g474re-c04_schematic.pdf#page=6)
+
+## 联调前的检查项
+
+- [Noctua 控制与测速指南](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)说明控制线悬空时可能全速运转。按实物针号核对信号，先观察主控复位到 PWM 生效的状态，再验证正常启停。测速输入按每转两脉冲换算，记录采样窗口。禁止将启动指令本身当作实际转动证据。
+- 参考 [DS18B20 数据手册](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf)，温度寄存器上电默认为 85 °C。先发起新的转换并等待完成，校验数据后再交给温控逻辑。不能仅凭数值等于 85 °C 判定无效。12 位转换最长 750 ms，等待时仍需服务通信和控制任务。
+- 实物板型与修订尚未登记。核对控制线复位状态、输入电平、PWM 通道和测速定时器资源后再绑定 GPIO。不要把候选板型的跳线设置套用到其他板卡。
